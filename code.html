@@ -1,0 +1,1532 @@
+<!doctype html>
+<html class="scroll-smooth" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="web_standard" name="shell-type" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @layer base {
+        html,
+        body {
+          margin: 0;
+          padding: 0;
+        }
+        body {
+          overscroll-behavior: none;
+        }
+        main > :first-child {
+          margin-top: 0 !important;
+        }
+        main > :last-child {
+          margin-bottom: 0 !important;
+        }
+      }
+      ::-webkit-scrollbar {
+        display: none;
+      }
+    </style>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "border-hairline": "#E5E5E5",
+              "on-primary": "#ffffff",
+              error: "#ba1a1a",
+              "surface-container-highest": "#e2e2e2",
+              "on-error": "#ffffff",
+              "surface-container-high": "#e8e8e8",
+              "primary-fixed": "#dbe1ff",
+              "outline-variant": "#c3c6d7",
+              "surface-subtle": "#F4F4F5",
+              "error-container": "#ffdad6",
+              "primary-container": "#2563eb",
+              secondary: "#5f5e5e",
+              "secondary-fixed-dim": "#c8c6c5",
+              "on-primary-fixed": "#00174b",
+              "surface-container-low": "#f3f3f3",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#eeefff",
+              "surface-variant": "#e2e2e2",
+              "primary-fixed-dim": "#b4c5ff",
+              "on-background": "#1a1c1c",
+              "on-secondary": "#ffffff",
+              outline: "#737686",
+              "on-error-container": "#93000a",
+              "on-secondary-fixed-variant": "#474646",
+              "inverse-primary": "#b4c5ff",
+              "surface-container": "#eeeeee",
+              "secondary-container": "#e5e2e1",
+              "on-surface": "#1a1c1c",
+              "accent-focus": "#1D4ED8",
+              "surface-tint": "#0053db",
+              background: "#f9f9f9",
+              surface: "#FAFAFA",
+              "on-surface-variant": "#434655",
+              tertiary: "#555555",
+              "text-tertiary": "#8A8A8A",
+              "on-tertiary-fixed-variant": "#464747",
+              "on-tertiary-fixed": "#1b1c1c",
+              primary: "#004ac6",
+              "text-secondary": "#555555",
+              "tertiary-fixed-dim": "#c8c6c6",
+              "on-primary-fixed-variant": "#003ea8",
+              "surface-container-lowest": "#ffffff",
+              "inverse-surface": "#2f3131",
+              "surface-dim": "#dadada",
+              "tertiary-container": "#6d6d6d",
+              "surface-bright": "#f9f9f9",
+              "inverse-on-surface": "#f0f1f1",
+              "on-secondary-fixed": "#1c1b1b",
+              "on-secondary-container": "#656464",
+              "text-primary": "#111111",
+              "secondary-fixed": "#e5e2e1",
+              "on-tertiary-container": "#f2f0ef",
+              "tertiary-fixed": "#e4e2e2",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "margin-mobile": "1.25rem",
+              "space-sm": "0.5rem",
+              "space-xs": "0.25rem",
+              "space-4xl": "6rem",
+              "space-lg": "1.5rem",
+              "space-3xl": "4.5rem",
+              gutter: "1.5rem",
+              margin: "3rem",
+              "space-2xl": "3rem",
+              "space-md": "1rem",
+              "space-xl": "2rem",
+              "gutter-mobile": "1rem",
+            },
+            fontFamily: {
+              "headline-lg": ["Newsreader"],
+              "body-md": ["Inter"],
+              "label-md": ["Inter"],
+              "display-hero-mobile": ["Newsreader"],
+              code: ["Inter"],
+              "body-lg": ["Newsreader"],
+              "headline-lg-mobile": ["Newsreader"],
+              "display-hero": ["Newsreader"],
+              "headline-md": ["Newsreader"],
+              "headline-sm": ["Inter"],
+              "label-sm": ["Inter"],
+              "body-sm": ["Inter"],
+            },
+            fontSize: {
+              "headline-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "400",
+                },
+              ],
+              "body-md": ["15px", { lineHeight: "24px", fontWeight: "400" }],
+              "label-md": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.04em",
+                  fontWeight: "600",
+                },
+              ],
+              "display-hero-mobile": [
+                "44px",
+                {
+                  lineHeight: "52px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "400",
+                },
+              ],
+              code: ["13px", { lineHeight: "20px", fontWeight: "400" }],
+              "body-lg": ["20px", { lineHeight: "32px", fontWeight: "400" }],
+              "headline-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "400",
+                },
+              ],
+              "display-hero": [
+                "72px",
+                {
+                  lineHeight: "80px",
+                  letterSpacing: "-0.03em",
+                  fontWeight: "400",
+                },
+              ],
+              "headline-md": [
+                "32px",
+                {
+                  lineHeight: "40px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-sm": [
+                "20px",
+                {
+                  lineHeight: "28px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "10px",
+                {
+                  lineHeight: "14px",
+                  letterSpacing: "0.08em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-sm": ["13px", { lineHeight: "20px", fontWeight: "400" }],
+            },
+          },
+        },
+      };
+    </script>
+  </head>
+  <body
+    class="bg-surface font-body-md text-text-primary antialiased selection:bg-primary-container selection:text-on-primary"
+  >
+    <header
+      class="fixed top-0 left-0 w-full z-50 bg-surface/95 backdrop-blur-md border-b border-border-hairline"
+    >
+      <div
+        class="h-16 max-w-[1360px] mx-auto px-margin-mobile md:px-space-xl lg:px-margin flex items-center justify-between"
+      >
+        <!-- Brand -->
+        <a
+          class="font-headline-sm text-headline-sm uppercase tracking-tight text-text-primary hover:text-primary transition-colors duration-150"
+          data-path="work"
+          href="#"
+        >
+          JAYAPRAKASH
+        </a>
+
+        <!-- Desktop Navigation -->
+        <div class="hidden md:flex items-center gap-space-lg lg:gap-space-xl">
+          <nav
+            class="flex items-center gap-space-md lg:gap-space-lg"
+            data-active-classes="text-text-primary border-b border-text-primary"
+          >
+            <a
+              aria-current="page"
+              class="font-label-md text-label-md uppercase tracking-wider transition-colors duration-150 py-space-xs text-text-primary border-b border-text-primary"
+              data-path="work"
+              href="#selected-work"
+              >Work</a
+            >
+            <a
+              class="font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-text-primary transition-colors duration-150 py-space-xs"
+              data-path="gallery"
+              href="#gallery"
+              >Gallery</a
+            >
+            <a
+              class="font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-text-primary transition-colors duration-150 py-space-xs"
+              data-path="about"
+              href="#about"
+              >About</a
+            >
+            <a
+              class="font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-text-primary transition-colors duration-150 py-space-xs inline-flex items-center gap-1"
+              data-path="resume"
+              href="#"
+              >Resume ↓</a
+            >
+          </nav>
+
+          <div class="pl-space-md border-l border-border-hairline">
+            <a
+              class="bg-primary-container hover:bg-accent-focus text-on-primary font-label-md text-label-md uppercase tracking-wider px-space-md py-space-sm rounded-none transition-colors duration-150 whitespace-nowrap"
+              data-path="hire-me"
+              href="#contact"
+            >
+              Hire Me →
+            </a>
+          </div>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          class="md:hidden inline-flex items-center justify-center w-10 h-10 border border-border-hairline bg-surface-subtle text-text-primary hover:border-text-primary transition-colors duration-150"
+        >
+          <span
+            id="mobile-menu-icon"
+            class="material-symbols-outlined text-[20px]"
+            >menu</span
+          >
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown Menu -->
+      <div
+        id="mobile-menu"
+        class="hidden md:hidden bg-surface border-t border-border-hairline px-margin-mobile py-space-lg"
+      >
+        <nav class="flex flex-col divide-y divide-border-hairline">
+          <a
+            aria-current="page"
+            class="mobile-nav-link font-label-md text-label-md uppercase tracking-wider text-text-primary py-3.5 flex items-center justify-between"
+            data-path="work"
+            href="#selected-work"
+          >
+            <span>Work</span>
+            <span
+              class="material-symbols-outlined text-[16px] text-text-tertiary"
+              >north_east</span
+            >
+          </a>
+          <a
+            class="mobile-nav-link font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-text-primary py-3.5 flex items-center justify-between"
+            data-path="gallery"
+            href="#gallery"
+          >
+            <span>Gallery</span>
+            <span
+              class="material-symbols-outlined text-[16px] text-text-tertiary"
+              >north_east</span
+            >
+          </a>
+          <a
+            class="mobile-nav-link font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-text-primary py-3.5 flex items-center justify-between"
+            data-path="about"
+            href="#about"
+          >
+            <span>About</span>
+            <span
+              class="material-symbols-outlined text-[16px] text-text-tertiary"
+              >north_east</span
+            >
+          </a>
+          <a
+            class="mobile-nav-link font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-text-primary py-3.5 flex items-center justify-between"
+            data-path="resume"
+            href="./assets/Jayaprakash UX designer.pdf"
+          >
+            <span>Resume</span>
+            <span
+              class="material-symbols-outlined text-[16px] text-text-tertiary"
+              >download</span
+            >
+          </a>
+        </nav>
+
+        <div class="pt-space-md mt-space-xs border-t border-border-hairline">
+          <a
+            class="mobile-nav-link w-full inline-flex items-center justify-center bg-primary-container hover:bg-accent-focus text-on-primary font-label-md text-label-md uppercase tracking-wider px-space-md py-3 rounded-none transition-colors duration-150"
+            data-path="hire-me"
+            href="#contact"
+          >
+            Hire Me →
+          </a>
+        </div>
+      </div>
+    </header>
+    <main class="w-full pt-16 bg-surface min-h-screen">
+      <div class="flex flex-col w-full">
+        <!-- 1. HERO SECTION (Above the fold, pure architectural tension) -->
+        <section class="w-full bg-surface border-b border-border-hairline">
+          <div
+            class="max-w-[1360px] mx-auto px-margin-mobile md:px-space-xl lg:px-margin pt-space-2xl pb-space-3xl"
+          >
+            <!-- Eyebrow Pill -->
+            <div
+              class="inline-flex items-center gap-space-sm px-space-md py-1 border border-border-hairline bg-surface-subtle mb-space-xl"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse"
+              ></span>
+              <span
+                class="font-label-md text-label-md uppercase tracking-wider text-text-secondary"
+              >
+                Product &amp; UX Designer · Chennai · Open to Product Roles
+              </span>
+            </div>
+            <!-- Main Headline (Strict scale & deliberate line wrap) -->
+            <div
+              class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg mb-space-xl"
+            >
+              <h1
+                class="lg:col-span-11 font-display-hero text-headline-lg-mobile md:text-headline-lg lg:text-display-hero text-text-primary tracking-tight font-normal leading-[1.08]"
+              >
+                Designing products that convert, backed by scalable systems.
+              </h1>
+            </div>
+            <!-- Subtitle & Explicit CTAs -->
+            <div
+              class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl pt-space-md border-t border-border-hairline"
+            >
+              <p
+                class="lg:col-span-7 font-body-lg text-body-lg text-text-secondary leading-relaxed"
+              >
+                3+ years combining end-to-end UX problem-solving with visual
+                craft–across B2B SaaS, D2C web, mobile, and dashboards.
+              </p>
+              <div
+                class="lg:col-span-5 flex flex-wrap items-center gap-space-lg lg:justify-end"
+              >
+                <a
+                  class="inline-flex items-center gap-space-sm bg-primary-container hover:bg-accent-focus text-on-primary font-label-md text-label-md uppercase tracking-wider px-space-lg py-space-sm transition-colors duration-150 rounded-none"
+                  href="#selected-work"
+                >
+                  <span>View Selected Work</span>
+                  <span class="material-symbols-outlined text-[16px]"
+                    >arrow_downward</span
+                  >
+                </a>
+                <a
+                  class="inline-flex items-center gap-1 font-label-md text-label-md uppercase tracking-wider text-text-primary hover:text-primary-container border-b border-text-primary hover:border-primary-container pb-0.5 transition-colors duration-150"
+                  data-path="resume"
+                  href="./assets/Jayaprakash UX designer.pdf"
+                >
+                  <span>Download Resume</span>
+                  <span class="material-symbols-outlined text-[16px]"
+                    >download</span
+                  >
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 2. SELECTED WORK (Directly below hero) -->
+        <section
+          class="w-full bg-surface border-b border-border-hairline"
+          id="selected-work"
+        >
+          <div
+            class="max-w-[1360px] mx-auto px-margin-mobile md:px-space-xl lg:px-margin py-space-3xl"
+          >
+            <!-- Section Header -->
+            <div
+              class="flex flex-col md:flex-row md:items-end justify-between pb-space-xl mb-space-2xl border-b border-border-hairline gap-space-sm"
+            >
+              <div>
+                <span
+                  class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-xs"
+                  >01 / CASE STUDIES</span
+                >
+                <h2 class="font-headline-md text-headline-md text-text-primary">
+                  Selected Work
+                </h2>
+              </div>
+              <p class="font-body-md text-body-md text-text-secondary">
+                Three problems, three different products.
+              </p>
+            </div>
+            <!-- Case Studies Stack (Horizontal Architectural Cards) -->
+            <div class="flex flex-col gap-space-2xl">
+              <!-- CARD 1: Soullylush -->
+              <article
+                class="group grid grid-cols-1 lg:grid-cols-12 border border-border-hairline bg-surface hover:border-text-primary transition-colors duration-200"
+              >
+                <!-- Text Narrative (5 cols) -->
+                <div
+                  class="lg:col-span-5 p-space-lg md:p-space-xl flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-border-hairline"
+                >
+                  <div>
+                    <div
+                      class="flex items-center justify-between gap-2 mb-space-md"
+                    >
+                      <span
+                        class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary"
+                        >01 · CASE STUDY</span
+                      >
+                      <span class="font-code text-code text-text-tertiary"
+                        >2025</span
+                      >
+                    </div>
+                    <h3
+                      class="font-headline-md text-headline-md text-text-primary mb-space-xs group-hover:text-primary-container transition-colors duration-150"
+                    >
+                      Soullylush
+                    </h3>
+                    <p
+                      class="font-label-md text-label-md text-text-secondary uppercase tracking-wider mb-space-md"
+                    >
+                      D2C Wellness · Sole Designer · 4 Platforms
+                    </p>
+                    <p
+                      class="font-body-md text-body-md text-text-secondary leading-relaxed mb-space-lg"
+                    >
+                      Built trust in organic products and reduced checkout
+                      drop-off with one scalable design system across Web,
+                      Mobile, Farmer Dashboard, and BI.
+                    </p>
+                    <div class="flex flex-wrap gap-space-xs">
+                      <span
+                        class="px-space-sm py-1 border border-border-hairline bg-surface-subtle font-label-sm text-label-sm uppercase text-text-secondary"
+                        >Design Systems</span
+                      >
+                      <span
+                        class="px-space-sm py-1 border border-border-hairline bg-surface-subtle font-label-sm text-label-sm uppercase text-text-secondary"
+                        >UI/UX</span
+                      >
+                      <span
+                        class="px-space-sm py-1 border border-border-hairline bg-surface-subtle font-label-sm text-label-sm uppercase text-text-secondary"
+                        >Interaction Design</span
+                      >
+                    </div>
+                  </div>
+                  <div
+                    class="pt-space-xl mt-space-lg border-t border-border-hairline flex items-center justify-between"
+                  >
+                    <a
+                      class="inline-flex items-center gap-1 font-label-md text-label-md uppercase tracking-wider text-text-primary group-hover:text-primary-container transition-colors duration-150"
+                      href="./soully/"
+                    >
+                      View Case Study
+                      <span class="material-symbols-outlined text-[16px]"
+                        >north_east</span
+                      >
+                    </a>
+                    <span class="font-code text-code text-text-tertiary"
+                      >Web &amp; Mobile System</span
+                    >
+                  </div>
+                </div>
+                <!-- Flat UI Preview Container (7 cols) -->
+                <div
+                  class="lg:col-span-7 bg-surface-subtle p-space-lg md:p-space-xl flex items-center justify-center overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-surface border border-border-hairline overflow-hidden"
+                  >
+                    <!-- Minimal Frame Bar -->
+                    <div
+                      class="flex items-center justify-between px-space-md py-space-sm border-b border-border-hairline bg-surface"
+                    >
+                      <div class="flex items-center gap-1.5">
+                        <span
+                          class="w-2 h-2 rounded-full bg-border-hairline"
+                        ></span>
+                        <span
+                          class="w-2 h-2 rounded-full bg-border-hairline"
+                        ></span>
+                        <span
+                          class="w-2 h-2 rounded-full bg-border-hairline"
+                        ></span>
+                        <span
+                          class="font-code text-code text-text-tertiary pl-2"
+                          >soullylush.organics</span
+                        >
+                      </div>
+                      <span
+                        class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary"
+                        >Web · Mobile · BI</span
+                      >
+                    </div>
+
+                    <!-- Actual Design Visual -->
+                    <div
+                      class="aspect-[16/10] w-full bg-surface-subtle overflow-hidden"
+                    >
+                      <img
+                        src="./assets/soullylush-landing-home-page.webp"
+                        alt="Soullylush multi-platform design system across web, mobile, and farmer dashboard"
+                        loading="lazy"
+                        class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <!-- CARD 2: HelpFlow AI -->
+              <article
+                class="group grid grid-cols-1 lg:grid-cols-12 border border-border-hairline bg-surface hover:border-text-primary transition-colors duration-200"
+              >
+                <!-- Text Narrative (5 cols) -->
+                <div
+                  class="lg:col-span-5 p-space-lg md:p-space-xl flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-border-hairline"
+                >
+                  <div>
+                    <div
+                      class="flex items-center justify-between gap-2 mb-space-md"
+                    >
+                      <span
+                        class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary"
+                        >02 · CASE STUDY</span
+                      >
+                      <span class="font-code text-code text-text-tertiary"
+                        >2024</span
+                      >
+                    </div>
+                    <h3
+                      class="font-headline-md text-headline-md text-text-primary mb-space-xs group-hover:text-primary-container transition-colors duration-150"
+                    >
+                      HelpFlow AI
+                    </h3>
+                    <p
+                      class="font-label-md text-label-md text-text-secondary uppercase tracking-wider mb-space-md"
+                    >
+                      B2B SaaS · UI/Visual Designer · 3-Day Sprint
+                    </p>
+                    <p
+                      class="font-body-md text-body-md text-text-secondary leading-relaxed mb-space-lg"
+                    >
+                      Turned an early-stage AI product into a high-trust landing
+                      page using an 8pt grid, 7 token categories, complete
+                      interaction states, and WCAG-checked contrast.
+                    </p>
+                    <div class="flex flex-wrap gap-space-xs">
+                      <span
+                        class="px-space-sm py-1 border border-border-hairline bg-surface-subtle font-label-sm text-label-sm uppercase text-text-secondary"
+                        >SaaS</span
+                      >
+                      <span
+                        class="px-space-sm py-1 border border-border-hairline bg-surface-subtle font-label-sm text-label-sm uppercase text-text-secondary"
+                        >Design Tokens</span
+                      >
+                      <span
+                        class="px-space-sm py-1 border border-border-hairline bg-surface-subtle font-label-sm text-label-sm uppercase text-text-secondary"
+                        >UX Copywriting</span
+                      >
+                    </div>
+                  </div>
+                  <div
+                    class="pt-space-xl mt-space-lg border-t border-border-hairline flex items-center justify-between"
+                  >
+                    <a
+                      class="inline-flex items-center gap-1 font-label-md text-label-md uppercase tracking-wider text-text-primary group-hover:text-primary-container transition-colors duration-150"
+                      href="./helpflow/HelpFlowAI-case-study.html"
+                    >
+                      View Case Study
+                      <span class="material-symbols-outlined text-[16px]"
+                        >north_east</span
+                      >
+                    </a>
+                    <span class="font-code text-code text-text-tertiary"
+                      >Design Tokens &amp; Sprint</span
+                    >
+                  </div>
+                </div>
+                <!-- Flat UI Preview Container (7 cols) -->
+                <div
+                  class="lg:col-span-7 bg-surface-subtle p-space-lg md:p-space-xl flex items-center justify-center overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-surface border border-border-hairline overflow-hidden"
+                  >
+                    <!-- Minimal Frame Bar -->
+                    <div
+                      class="flex items-center justify-between px-space-md py-space-sm border-b border-border-hairline bg-surface"
+                    >
+                      <div class="flex items-center gap-1.5">
+                        <span
+                          class="w-2 h-2 rounded-full bg-border-hairline"
+                        ></span>
+                        <span
+                          class="w-2 h-2 rounded-full bg-border-hairline"
+                        ></span>
+                        <span
+                          class="w-2 h-2 rounded-full bg-border-hairline"
+                        ></span>
+                        <span
+                          class="font-code text-code text-text-tertiary pl-2"
+                          >helpflow.system/tokens</span
+                        >
+                      </div>
+                      <span
+                        class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary"
+                        >WCAG AAA</span
+                      >
+                    </div>
+
+                    <!-- Actual Design Visual -->
+                    <div
+                      class="aspect-[16/10] w-full bg-surface-subtle overflow-hidden"
+                    >
+                      <img
+                        src="./assets/helpflowai-landingpage.webp"
+                        alt="Soullylush multi-platform design system across web, mobile, and farmer dashboard"
+                        loading="lazy"
+                        class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </article>
+              <!-- CARD 3: Tamil Nadu Tourism -->
+              <article
+                class="group grid grid-cols-1 lg:grid-cols-12 border border-border-hairline bg-surface hover:border-text-primary transition-colors duration-200"
+              >
+                <!-- Text Narrative (5 cols) -->
+                <div
+                  class="lg:col-span-5 p-space-lg md:p-space-xl flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-border-hairline"
+                >
+                  <div>
+                    <div
+                      class="flex items-center justify-between gap-2 mb-space-md"
+                    >
+                      <span
+                        class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary"
+                        >03 · CASE STUDY</span
+                      >
+                      <span class="font-code text-code text-text-tertiary"
+                        >2023</span
+                      >
+                    </div>
+                    <h3
+                      class="font-headline-md text-headline-md text-text-primary mb-space-xs group-hover:text-primary-container transition-colors duration-150"
+                    >
+                      Tamil Nadu Tourism
+                    </h3>
+                    <p
+                      class="font-label-md text-label-md text-text-secondary uppercase tracking-wider mb-space-md"
+                    >
+                      Government Platform · UX Strategist · 24 Interviews
+                    </p>
+                    <p
+                      class="font-body-md text-body-md text-text-secondary leading-relaxed mb-space-lg"
+                    >
+                      Redesigned a cluttered state portal into a guided travel
+                      platform with theme-based navigation, a persistent booking
+                      widget, and direct-booking trust cues.
+                    </p>
+                    <div class="flex flex-wrap gap-space-xs">
+                      <span
+                        class="px-space-sm py-1 border border-border-hairline bg-surface-subtle font-label-sm text-label-sm uppercase text-text-secondary"
+                        >UX Research</span
+                      >
+                      <span
+                        class="px-space-sm py-1 border border-border-hairline bg-surface-subtle font-label-sm text-label-sm uppercase text-text-secondary"
+                        >UX Strategy</span
+                      >
+                      <span
+                        class="px-space-sm py-1 border border-border-hairline bg-surface-subtle font-label-sm text-label-sm uppercase text-text-secondary"
+                        >Responsive Web</span
+                      >
+                    </div>
+                  </div>
+                  <div
+                    class="pt-space-xl mt-space-lg border-t border-border-hairline flex items-center justify-between"
+                  >
+                    <a
+                      class="inline-flex items-center gap-1 font-label-md text-label-md uppercase tracking-wider text-text-primary group-hover:text-primary-container transition-colors duration-150"
+                      href="./ttdc/tn-tourism-case-study.html"
+                    >
+                      View Case Study
+                      <span class="material-symbols-outlined text-[16px]"
+                        >north_east</span
+                      >
+                    </a>
+                    <span class="font-code text-code text-text-tertiary"
+                      >24 In-Depth Interviews</span
+                    >
+                  </div>
+                </div>
+                <!-- Flat UI Preview Container (7 cols) -->
+                <div
+                  class="lg:col-span-7 bg-surface-subtle p-space-lg md:p-space-xl flex items-center justify-center overflow-hidden"
+                >
+                  <div
+                    class="w-full bg-surface border border-border-hairline overflow-hidden"
+                  >
+                    <!-- Minimal Frame Bar -->
+                    <div
+                      class="flex items-center justify-between px-space-md py-space-sm border-b border-border-hairline bg-surface"
+                    >
+                      <div class="flex items-center gap-1.5">
+                        <span
+                          class="w-2 h-2 rounded-full bg-border-hairline"
+                        ></span>
+                        <span
+                          class="w-2 h-2 rounded-full bg-border-hairline"
+                        ></span>
+                        <span
+                          class="w-2 h-2 rounded-full bg-border-hairline"
+                        ></span>
+                        <span
+                          class="font-code text-code text-text-tertiary pl-2"
+                          >Heritage & Coastal Trails</span
+                        >
+                      </div>
+                      <span
+                        class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary"
+                        >Temples · Hillstations</span
+                      >
+                    </div>
+
+                    <!-- Actual Design Visual -->
+                    <div
+                      class="aspect-[16/10] w-full bg-surface-subtle overflow-hidden"
+                    >
+                      <img
+                        src="./assets/ttdc-finalui.webp"
+                        alt="Soullylush multi-platform design system across web, mobile, and farmer dashboard"
+                        loading="lazy"
+                        class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-[1.02]"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <!-- 3. HOW I WORK (Compact 3-Column Strip) -->
+        <section class="w-full bg-surface border-b border-border-hairline">
+          <div
+            class="max-w-[1360px] mx-auto px-margin-mobile md:px-space-xl lg:px-margin py-space-3xl"
+          >
+            <div
+              class="pb-space-lg mb-space-xl border-b border-border-hairline"
+            >
+              <span
+                class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-xs"
+                >02 / METHODOLOGY</span
+              >
+              <h2 class="font-headline-md text-headline-md text-text-primary">
+                How I Work
+              </h2>
+            </div>
+            <!-- 3 Equal Width Hairline Cards -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-3 border border-border-hairline bg-surface"
+            >
+              <!-- Pillar 1 -->
+              <div
+                class="p-space-xl border-b md:border-b-0 md:border-r border-border-hairline flex flex-col justify-between"
+              >
+                <div>
+                  <span
+                    class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-sm"
+                    >PHASE 01</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-text-primary mb-space-sm"
+                  >
+                    01 · Diagnose First
+                  </h3>
+                  <p
+                    class="font-body-md text-body-md text-text-secondary leading-relaxed"
+                  >
+                    I uncover the real friction–cognitive load, broken flows, or
+                    taxonomy–before touching a single screen.
+                  </p>
+                </div>
+                <div
+                  class="mt-space-xl pt-space-md border-t border-border-hairline"
+                >
+                  <span class="font-code text-code text-text-tertiary"
+                    >User Interviews · Audits · Metrics</span
+                  >
+                </div>
+              </div>
+              <!-- Pillar 2 -->
+              <div
+                class="p-space-xl border-b md:border-b-0 md:border-r border-border-hairline flex flex-col justify-between"
+              >
+                <div>
+                  <span
+                    class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-sm"
+                    >PHASE 02</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-text-primary mb-space-sm"
+                  >
+                    02 · Systems, Not Screens
+                  </h3>
+                  <p
+                    class="font-body-md text-body-md text-text-secondary leading-relaxed"
+                  >
+                    Every project ships with reusable Figma components, tokens,
+                    documented states, and clean developer handoffs.
+                  </p>
+                </div>
+                <div
+                  class="mt-space-xl pt-space-md border-t border-border-hairline"
+                >
+                  <span class="font-code text-code text-text-tertiary"
+                    >Tokens · Variants · Auto-Layout</span
+                  >
+                </div>
+              </div>
+              <!-- Pillar 3 -->
+              <div class="p-space-xl flex flex-col justify-between">
+                <div>
+                  <span
+                    class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-sm"
+                    >PHASE 03</span
+                  >
+                  <h3
+                    class="font-headline-sm text-headline-sm text-text-primary mb-space-sm"
+                  >
+                    03 · Copy That Converts
+                  </h3>
+                  <p
+                    class="font-body-md text-body-md text-text-secondary leading-relaxed"
+                  >
+                    Clear microcopy, honest empty states, and purposeful
+                    hierarchy built to guide users toward confident decisions.
+                  </p>
+                </div>
+                <div
+                  class="mt-space-xl pt-space-md border-t border-border-hairline"
+                >
+                  <span class="font-code text-code text-text-tertiary"
+                    >Microcopy · Empty States · Clarity</span
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 4. VISUAL CRAFT & BRAND EXPLORATIONS (Secondary Showcase) -->
+        <section class="w-full bg-surface border-b border-border-hairline">
+          <div
+            class="max-w-[1360px] mx-auto px-margin-mobile md:px-space-xl lg:px-margin py-space-3xl"
+          >
+            <!-- Section Header with Right Link -->
+            <div
+              class="flex items-end justify-between pb-space-lg mb-space-xl border-b border-border-hairline"
+            >
+              <div>
+                <span
+                  class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-xs"
+                  >03 / ARTIFACTS</span
+                >
+                <h2 class="font-headline-md text-headline-md text-text-primary">
+                  Visual Craft &amp; Brand
+                </h2>
+              </div>
+              <a
+                class="inline-flex items-center gap-1 font-label-md text-label-md uppercase tracking-wider text-text-primary hover:text-primary-container transition-colors duration-150"
+                data-path="gallery"
+                href="#"
+              >
+                <span>View Full Gallery</span>
+                <span class="material-symbols-outlined text-[16px]"
+                  >arrow_forward</span
+                >
+              </a>
+            </div>
+            <!-- 4-Column Visual Strip -->
+            <div
+              class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-space-lg"
+            >
+              <!-- Craft Card 1 -->
+              <article
+                class="group border border-border-hairline bg-surface hover:border-text-primary transition-colors duration-150 flex flex-col"
+              >
+                <div
+                  class="aspect-[4/5] bg-surface-subtle overflow-hidden relative border-b border-border-hairline"
+                >
+                  <img
+                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    data-alt="High-contrast Swiss style typography poster titled Modernist Form featuring sharp Helvetica lettering, mathematical grid lines, structured columns, and minimalist monochrome hierarchy on off-white museum board."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIvScwELamUy9e9kNzB72eq809pJRzrt0o7hNEmzzzNqepBxMknWblfiZJbJ_BejoQ-7EIGX4wvLINUKnwT-pn5M9NrSLOPsTgh7LM7FpWjjudRsHh5tg24Fnhx6kaeSiU9LDxnU0lMdAjth-1kRH_kthZ8em2vCjvC0Nugd6QJufV1L7sWjjF5jjnIXKnz-i2zUxGeVHzys2ZKZSa37-Hsu64gq4rlRyGs5IOnQ"
+                  />
+                  <div
+                    class="absolute top-2 left-2 px-2 py-0.5 bg-surface/90 border border-border-hairline font-label-sm text-label-sm uppercase text-text-primary"
+                  >
+                    POSTER
+                  </div>
+                </div>
+                <div class="p-space-md flex flex-col justify-between flex-1">
+                  <div>
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary block mb-1"
+                      >Grid &amp; Hierarchy</span
+                    >
+                    <h4
+                      class="font-headline-sm text-headline-sm text-text-primary leading-tight"
+                    >
+                      Helvetica &amp; Modernist Form
+                    </h4>
+                  </div>
+                  <span
+                    class="font-code text-code text-text-secondary mt-space-sm"
+                    >Swiss Typographic Exploration</span
+                  >
+                </div>
+              </article>
+              <!-- Craft Card 2 -->
+              <article
+                class="group border border-border-hairline bg-surface hover:border-text-primary transition-colors duration-150 flex flex-col"
+              >
+                <div
+                  class="aspect-[4/5] bg-surface-subtle overflow-hidden relative border-b border-border-hairline"
+                >
+                  <img
+                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    data-alt="Minimalist glass cold brew coffee bottle packaging design with bespoke serif typography, tactile unbleached paper label, and warm botanical brand iconography on a clean studio tabletop."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7aAfeBQbTK8ZL56u9qjXW3h32tDunCyfK5DbmuN5XjgZRKWibziUXbHvUbsUwW8IcrGhXXU5OJUJ5LbOp2PYZCT88JJgXhCP4q82qgJl8EF2jr_dWW9pvF3Hj75INuWWTP8Gj2I5h0W-nVnUJS7CdiEFKL50EANNXmDa-H0PLjZkdvMB0zDh-wiSFLY9hHRoQiLQ6bmC82fgJKl3kfvtqYHbnO8TUqb57cecUNw"
+                  />
+                  <div
+                    class="absolute top-2 left-2 px-2 py-0.5 bg-surface/90 border border-border-hairline font-label-sm text-label-sm uppercase text-text-primary"
+                  >
+                    BRAND IDENTITY
+                  </div>
+                </div>
+                <div class="p-space-md flex flex-col justify-between flex-1">
+                  <div>
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary block mb-1"
+                      >Packaging &amp; Identity</span
+                    >
+                    <h4
+                      class="font-headline-sm text-headline-sm text-text-primary leading-tight"
+                    >
+                      Botanica Cold Brew Identity
+                    </h4>
+                  </div>
+                  <span
+                    class="font-code text-code text-text-secondary mt-space-sm"
+                    >Custom Wordmark &amp; System</span
+                  >
+                </div>
+              </article>
+              <!-- Craft Card 3 -->
+              <article
+                class="group border border-border-hairline bg-surface hover:border-text-primary transition-colors duration-150 flex flex-col"
+              >
+                <div
+                  class="aspect-[4/5] bg-surface-subtle overflow-hidden relative border-b border-border-hairline"
+                >
+                  <img
+                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    data-alt="Pixel-perfect geometric icon design system displayed on a strict 24px grid canvas, showing clean line vectors, stroke weight consistency, and states for mobile application navigation."
+                    src="./soully/assets/Components.png"
+                  />
+                  <div
+                    class="absolute top-2 left-2 px-2 py-0.5 bg-surface/90 border border-border-hairline font-label-sm text-label-sm uppercase text-text-primary"
+                  >
+                    DESIGN SYSTEM
+                  </div>
+                </div>
+                <div class="p-space-md flex flex-col justify-between flex-1">
+                  <div>
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary block mb-1"
+                      >Component Details</span
+                    >
+                    <h4
+                      class="font-headline-sm text-headline-sm text-text-primary leading-tight"
+                    >
+                      Form Components &amp; Icon Set
+                    </h4>
+                  </div>
+                  <span
+                    class="font-code text-code text-text-secondary mt-space-sm"
+                    >States & usage documentations</span
+                  >
+                </div>
+              </article>
+              <!-- Craft Card 4 -->
+              <article
+                class="group border border-border-hairline bg-surface hover:border-text-primary transition-colors duration-150 flex flex-col"
+              >
+                <div
+                  class="aspect-[4/5] bg-surface-subtle overflow-hidden relative border-b border-border-hairline"
+                >
+                  <img
+                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    data-alt="Abstract 3D architectural geometric exploration with soft directional daylighting, brutalist architectural cubes, subtle cobalt blue accent planes, and fine procedural concrete textures."
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuABe8Z0Ii5t1ycJCsRp3HVo_7Ldex6N9jtzIoABlJyhoU650EKxYKo_UJpeYj9fVG4xNMicyWL9yf7T8MVhOQTXKiQIxwFUjdJny3H8iS0sv5MLUur5r-fpur66kluGVSDDV5Vc5nNqXGzE3oxa30rntkjx_k2BnrZZV7vMbCmk9H8mlk7ifCwryGraI53xGfQjgYU56lzWd8mWfhJJ6gaj7zFa9nFP9tvREeVwCQ"
+                  />
+                  <div
+                    class="absolute top-2 left-2 px-2 py-0.5 bg-surface/90 border border-border-hairline font-label-sm text-label-sm uppercase text-text-primary"
+                  >
+                    3D STUDY
+                  </div>
+                </div>
+                <div class="p-space-md flex flex-col justify-between flex-1">
+                  <div>
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-wider text-text-tertiary block mb-1"
+                      >Spatial Architecture</span
+                    >
+                    <h4
+                      class="font-headline-sm text-headline-sm text-text-primary leading-tight"
+                    >
+                      Form &amp; Spatial Balance
+                    </h4>
+                  </div>
+                  <span
+                    class="font-code text-code text-text-secondary mt-space-sm"
+                    >Light, Texture &amp; Depth</span
+                  >
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+        <!-- 5. ABOUT & MENTORING (Compact 2-Column Section) -->
+        <section class="w-full bg-surface">
+          <div
+            class="max-w-[1360px] mx-auto px-margin-mobile md:px-space-xl lg:px-margin py-space-3xl"
+          >
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl">
+              <!-- Left Column (Bio & Personal Note) -->
+              <div class="lg:col-span-7 flex flex-col justify-between">
+                <div>
+                  <span
+                    class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-sm"
+                    >04 / BACKGROUND &amp; PHILOSOPHY</span
+                  >
+                  <h2
+                    class="font-headline-md text-headline-md text-text-primary leading-tight mb-space-lg"
+                  >
+                    Design should move people, not just impress them.
+                  </h2>
+                  <p
+                    class="font-body-lg text-body-lg text-text-secondary leading-relaxed mb-space-md"
+                  >
+                    Chennai-based Product &amp; UX Designer combining 2 years of
+                    product UX with 1 year of visual craft. I also mentored
+                    design professionals &amp; students at Image Creative
+                    Education using live industry briefs.
+                  </p>
+                  <p class="font-body-md text-body-md text-text-tertiary">
+                    Off the clock: volleyball, cricket, Narnia re-reads, and
+                    getting out onto a trail.
+                  </p>
+                </div>
+                <div
+                  class="pt-space-xl mt-space-xl border-t border-border-hairline flex items-center gap-space-lg"
+                >
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="material-symbols-outlined text-text-secondary text-[18px]"
+                      >location_on</span
+                    >
+                    <span class="font-code text-code text-text-secondary"
+                      >Based in Chennai, India</span
+                    >
+                  </div>
+                  <span class="text-border-hairline">/</span>
+                  <div class="flex items-center gap-2">
+                    <span
+                      class="material-symbols-outlined text-primary-container text-[18px]"
+                      >school</span
+                    >
+                    <span class="font-code text-code text-text-secondary"
+                      >Mentor at Image Creative</span
+                    >
+                  </div>
+                </div>
+              </div>
+              <!-- Right Column (Skills Grid & Metric Callout) -->
+              <div
+                class="lg:col-span-5 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-border-hairline pt-space-xl lg:pt-0 lg:pl-space-xl"
+              >
+                <div>
+                  <span
+                    class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-md"
+                    >CORE CAPABILITIES</span
+                  >
+                  <!-- Structured Clean Badges Grid -->
+                  <div class="grid grid-cols-2 gap-space-sm mb-space-xl">
+                    <div
+                      class="p-space-sm border border-border-hairline bg-surface-subtle font-label-md text-label-md uppercase tracking-wider text-text-primary flex items-center justify-between"
+                    >
+                      <span>Product Design</span>
+                      <span
+                        class="material-symbols-outlined text-[16px] text-text-tertiary"
+                        >check</span
+                      >
+                    </div>
+                    <div
+                      class="p-space-sm border border-border-hairline bg-surface-subtle font-label-md text-label-md uppercase tracking-wider text-text-primary flex items-center justify-between"
+                    >
+                      <span>Design Systems</span>
+                      <span
+                        class="material-symbols-outlined text-[16px] text-text-tertiary"
+                        >check</span
+                      >
+                    </div>
+                    <div
+                      class="p-space-sm border border-border-hairline bg-surface-subtle font-label-md text-label-md uppercase tracking-wider text-text-primary flex items-center justify-between"
+                    >
+                      <span>UX Strategy</span>
+                      <span
+                        class="material-symbols-outlined text-[16px] text-text-tertiary"
+                        >check</span
+                      >
+                    </div>
+                    <div
+                      class="p-space-sm border border-border-hairline bg-surface-subtle font-label-md text-label-md uppercase tracking-wider text-text-primary flex items-center justify-between"
+                    >
+                      <span>Figma Architecture</span>
+                      <span
+                        class="material-symbols-outlined text-[16px] text-text-tertiary"
+                        >check</span
+                      >
+                    </div>
+                    <div
+                      class="p-space-sm border border-border-hairline bg-surface-subtle font-label-md text-label-md uppercase tracking-wider text-text-primary flex items-center justify-between"
+                    >
+                      <span>Interaction Design</span>
+                      <span
+                        class="material-symbols-outlined text-[16px] text-text-tertiary"
+                        >check</span
+                      >
+                    </div>
+                    <div
+                      class="p-space-sm border border-border-hairline bg-surface-subtle font-label-md text-label-md uppercase tracking-wider text-text-primary flex items-center justify-between"
+                    >
+                      <span>UX Copywriting</span>
+                      <span
+                        class="material-symbols-outlined text-[16px] text-text-tertiary"
+                        >check</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <!-- Structured Stat Callout Pill -->
+                <div
+                  class="p-space-md border border-border-hairline bg-surface-subtle"
+                >
+                  <div class="flex items-center gap-space-sm mb-1">
+                    <span class="w-2 h-2 bg-primary-container"></span>
+                    <span
+                      class="font-label-sm text-label-sm uppercase tracking-widest text-text-primary"
+                      >Track Record</span
+                    >
+                  </div>
+                  <p
+                    class="font-body-sm text-body-sm text-text-secondary leading-snug"
+                  >
+                    3+ Years Crafting Digital Experiences · 20+ Mentees Guided
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <!-- 6. FAQs (2-Column Editorial Accordion) -->
+        <section
+          class="w-full bg-surface border-t border-border-hairline"
+          id="faq"
+        >
+          <div
+            class="max-w-[1360px] mx-auto px-margin-mobile md:px-space-xl lg:px-margin py-space-3xl"
+          >
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-space-2xl">
+              <!-- Left Column (Sticky Header) -->
+              <div class="lg:col-span-4">
+                <div class="lg:sticky lg:top-24">
+                  <span
+                    class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-xs"
+                    >05 / DESIGN THINKING</span
+                  >
+                  <h2
+                    class="font-headline-md text-headline-md text-text-primary mb-space-md"
+                  >
+                    Frequently Asked
+                  </h2>
+                  <p
+                    class="font-body-md text-body-md text-text-secondary leading-relaxed"
+                  >
+                    How I validate problems, make product decisions, and know
+                    when work is ready to ship.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Right Column (Zero-JS Accordion) -->
+              <div
+                class="lg:col-span-8 border-t border-border-hairline divide-y divide-border-hairline"
+              >
+                <!-- FAQ 01 -->
+                <details name="faq" class="group py-space-lg" open>
+                  <summary
+                    class="flex items-start justify-between gap-space-md cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                  >
+                    <div class="flex items-baseline gap-space-md">
+                      <span
+                        class="font-code text-code text-text-tertiary shrink-0"
+                        >01</span
+                      >
+                      <h3
+                        class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary-container transition-colors duration-150"
+                      >
+                        How do I validate the right problem to solve?
+                      </h3>
+                    </div>
+                    <span
+                      class="material-symbols-outlined text-[20px] text-text-tertiary shrink-0 mt-1 transition-transform duration-200 group-open:rotate-45"
+                    >
+                      add
+                    </span>
+                  </summary>
+                  <p
+                    class="font-body-md text-body-md text-text-secondary leading-relaxed pt-space-md pl-8 pr-space-xl"
+                  >
+                    I start by separating symptoms from root causes. Before
+                    sketching solutions, I combine qualitative signals–user
+                    interviews, support tickets, and usability audits–with
+                    behavioral data like drop-off points. If a problem does not
+                    clearly impact a user goal or a business metric, I push back
+                    and reframe the brief.
+                  </p>
+                </details>
+
+                <!-- FAQ 02 -->
+                <details name="faq" class="group py-space-lg">
+                  <summary
+                    class="flex items-start justify-between gap-space-md cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                  >
+                    <div class="flex items-baseline gap-space-md">
+                      <span
+                        class="font-code text-code text-text-tertiary shrink-0"
+                        >02</span
+                      >
+                      <h3
+                        class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary-container transition-colors duration-150"
+                      >
+                        How do I ensure my designs are user-centered?
+                      </h3>
+                    </div>
+                    <span
+                      class="material-symbols-outlined text-[20px] text-text-tertiary shrink-0 mt-1 transition-transform duration-200 group-open:rotate-45"
+                    >
+                      add
+                    </span>
+                  </summary>
+                  <p
+                    class="font-body-md text-body-md text-text-secondary leading-relaxed pt-space-md pl-8 pr-space-xl"
+                  >
+                    I design around real user context rather than ideal
+                    assumptions. That means mapping actual workflows, writing
+                    plain microcopy, designing for edge cases (empty states,
+                    slow networks, errors), and testing clickable prototypes
+                    early so friction is caught before engineering starts.
+                  </p>
+                </details>
+
+                <!-- FAQ 03 -->
+                <details name="faq" class="group py-space-lg">
+                  <summary
+                    class="flex items-start justify-between gap-space-md cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                  >
+                    <div class="flex items-baseline gap-space-md">
+                      <span
+                        class="font-code text-code text-text-tertiary shrink-0"
+                        >03</span
+                      >
+                      <h3
+                        class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary-container transition-colors duration-150"
+                      >
+                        What is my design process from problem to handoff?
+                      </h3>
+                    </div>
+                    <span
+                      class="material-symbols-outlined text-[20px] text-text-tertiary shrink-0 mt-1 transition-transform duration-200 group-open:rotate-45"
+                    >
+                      add
+                    </span>
+                  </summary>
+                  <p
+                    class="font-body-md text-body-md text-text-secondary leading-relaxed pt-space-md pl-8 pr-space-xl"
+                  >
+                    I work in four tight loops: Diagnose (research, audit,
+                    constraints), Structure (user flows, IA, low-fi wireframes),
+                    Systemize (high-fi UI built on Figma tokens and reusable
+                    components), and Ship (annotated specs, interaction states,
+                    and QA with developers).
+                  </p>
+                </details>
+
+                <!-- FAQ 04 -->
+                <details name="faq" class="group py-space-lg">
+                  <summary
+                    class="flex items-start justify-between gap-space-md cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                  >
+                    <div class="flex items-baseline gap-space-md">
+                      <span
+                        class="font-code text-code text-text-tertiary shrink-0"
+                        >04</span
+                      >
+                      <h3
+                        class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary-container transition-colors duration-150"
+                      >
+                        How do I measure the success of a product?
+                      </h3>
+                    </div>
+                    <span
+                      class="material-symbols-outlined text-[20px] text-text-tertiary shrink-0 mt-1 transition-transform duration-200 group-open:rotate-45"
+                    >
+                      add
+                    </span>
+                  </summary>
+                  <p
+                    class="font-body-md text-body-md text-text-secondary leading-relaxed pt-space-md pl-8 pr-space-xl"
+                  >
+                    I pair usability metrics–task completion rate, time-on-task,
+                    and error frequency–with product outcomes like checkout
+                    conversion, activation, or repeat usage. Good design is not
+                    just clean visuals; it measurably reduces friction and moves
+                    the needle for the business.
+                  </p>
+                </details>
+
+                <!-- FAQ 05 -->
+                <details name="faq" class="group py-space-lg">
+                  <summary
+                    class="flex items-start justify-between gap-space-md cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+                  >
+                    <div class="flex items-baseline gap-space-md">
+                      <span
+                        class="font-code text-code text-text-tertiary shrink-0"
+                        >05</span
+                      >
+                      <h3
+                        class="font-headline-sm text-headline-sm text-text-primary group-hover:text-primary-container transition-colors duration-150"
+                      >
+                        How do I know when a design is "done"?
+                      </h3>
+                    </div>
+                    <span
+                      class="material-symbols-outlined text-[20px] text-text-tertiary shrink-0 mt-1 transition-transform duration-200 group-open:rotate-45"
+                    >
+                      add
+                    </span>
+                  </summary>
+                  <p
+                    class="font-body-md text-body-md text-text-secondary leading-relaxed pt-space-md pl-8 pr-space-xl"
+                  >
+                    A design is ready to ship when it solves the validated
+                    problem, meets accessibility contrast and responsive
+                    standards, accounts for all edge states, and can be built
+                    without ambiguity by engineering. After launch, real user
+                    feedback decides what gets iterated next.
+                  </p>
+                </details>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer
+      class="w-full bg-surface border-t border-border-hairline pt-space-3xl pb-space-2xl"
+    >
+      <div
+        class="max-w-[1360px] mx-auto px-margin-mobile md:px-space-xl lg:px-margin"
+      >
+        <div
+          class="grid grid-cols-1 lg:grid-cols-12 gap-space-xl pb-space-3xl border-b border-border-hairline"
+        >
+          <div class="lg:col-span-8">
+            <span
+              class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary block mb-space-sm"
+              >00 / INQUIRY &amp; AVAILABILITY</span
+            >
+            <h2
+              class="font-headline-md text-headline-md text-text-primary max-w-2xl leading-tight"
+            >
+              Looking for a Product Designer in Chennai or Bengaluru? Let's
+              build your next product.
+            </h2>
+          </div>
+          <div
+            class="lg:col-span-4 flex flex-col justify-end items-start lg:items-end gap-space-md"
+          >
+            <span
+              class="font-label-sm text-label-sm uppercase tracking-widest text-text-tertiary"
+              >Direct Contact</span
+            ><button
+              class="inline-flex items-center gap-space-sm px-space-md py-space-sm bg-surface-subtle hover:bg-surface-container border border-border-hairline transition-colors duration-150 cursor-pointer"
+              type="button"
+            >
+              <span
+                class="material-symbols-outlined text-[18px] text-text-secondary"
+                >mail</span
+              ><span class="font-code text-code text-text-primary"
+                >prakashstr.vdm@gmail.com</span
+              ><span
+                class="material-symbols-outlined text-[16px] text-text-tertiary ml-space-xs"
+                >content_copy</span
+              >
+            </button>
+          </div>
+        </div>
+        <div
+          class="pt-space-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-space-lg"
+        >
+          <div class="flex items-center gap-space-lg">
+            <a
+              class="font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-primary-container transition-colors duration-150"
+              data-path="social-linkedin"
+              href="#"
+              >LinkedIn</a
+            ><span class="text-border-hairline font-label-md">/</span
+            ><a
+              class="font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-primary-container transition-colors duration-150"
+              data-path="social-behance"
+              href="#"
+              >Behance</a
+            ><span class="text-border-hairline font-label-md">/</span
+            ><a
+              class="font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-primary-container transition-colors duration-150"
+              data-path="social-whatsapp"
+              href="#"
+              >WhatsApp</a
+            ><span class="text-border-hairline font-label-md">/</span
+            ><a
+              class="font-label-md text-label-md uppercase tracking-wider text-text-secondary hover:text-primary-container transition-colors duration-150"
+              data-path="resume"
+              href="#"
+              >Resume</a
+            >
+          </div>
+          <p class="font-body-sm text-body-sm text-text-tertiary">
+            © 2026 Jayaprakash · Product &amp; UX Designer, Chennai
+          </p>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const menuIcon = document.getElementById("mobile-menu-icon");
+      const mobileMenu = document.getElementById("mobile-menu");
+      const mobileLinks = document.querySelectorAll(".mobile-nav-link");
+
+      function setMenuOpen(isOpen) {
+        mobileMenu.classList.toggle("hidden", !isOpen);
+        menuBtn.setAttribute("aria-expanded", String(isOpen));
+        menuIcon.textContent = isOpen ? "close" : "menu";
+      }
+
+      menuBtn.addEventListener("click", () => {
+        const isCurrentlyOpen = !mobileMenu.classList.contains("hidden");
+        setMenuOpen(!isCurrentlyOpen);
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener("click", () => setMenuOpen(false));
+      });
+    </script>
+  </body>
+</html>

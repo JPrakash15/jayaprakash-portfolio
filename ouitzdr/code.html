@@ -1,0 +1,1355 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Outzidr Mobile PDP Redesign — UX Case Study</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-fixed-dim": "#c8c6c5",
+              "surface-container": "#eeeeee",
+              "on-secondary": "#ffffff",
+              background: "#f9f9f9",
+              "secondary-container": "#e1dfdf",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-highest": "#e2e2e2",
+              "on-secondary-fixed": "#1b1c1c",
+              "surface-container-low": "#f3f3f3",
+              "tertiary-container": "#1d1b1a",
+              "on-error": "#ffffff",
+              "surface-tint": "#5f5e5e",
+              "tertiary-fixed": "#e6e1df",
+              "on-tertiary-container": "#868381",
+              "on-primary-container": "#858383",
+              "secondary-fixed": "#e4e2e2",
+              "surface-container-high": "#e8e8e8",
+              secondary: "#5e5e5e",
+              "outline-variant": "#c4c7c7",
+              "on-background": "#1a1c1c",
+              "surface-dim": "#dadada",
+              "inverse-on-surface": "#f0f1f1",
+              primary: "#000000",
+              error: "#ba1a1a",
+              "on-tertiary-fixed-variant": "#484645",
+              "primary-container": "#1c1b1b",
+              tertiary: "#000000",
+              surface: "#f9f9f9",
+              outline: "#747878",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#464747",
+              "surface-variant": "#e2e2e2",
+              "secondary-fixed-dim": "#c7c6c6",
+              "on-primary-fixed": "#1c1b1b",
+              "inverse-surface": "#2f3131",
+              "surface-bright": "#f9f9f9",
+              "primary-fixed": "#e5e2e1",
+              "on-error-container": "#93000a",
+              "on-primary-fixed-variant": "#474646",
+              "inverse-primary": "#c8c6c5",
+              "on-secondary-container": "#626262",
+              "tertiary-fixed-dim": "#cac6c3",
+              "on-primary": "#ffffff",
+              "error-container": "#ffdad6",
+              "on-tertiary-fixed": "#1d1b1a",
+              "on-surface-variant": "#444748",
+              "on-surface": "#1a1c1c",
+            },
+            borderRadius: {
+              DEFAULT: "0.25rem",
+              lg: "0.5rem",
+              xl: "0.75rem",
+              full: "9999px",
+            },
+            spacing: {
+              "space-md": "1rem",
+              "space-xl": "4rem",
+              margin: "2rem",
+              "space-sm": "0.5rem",
+              "space-lg": "2rem",
+              "space-xs": "0.25rem",
+              gutter: "1.5rem",
+            },
+            fontFamily: {
+              "label-sm": ["JetBrains Mono"],
+              "body-lg": ["Inter"],
+              "display-lg": ["Inter"],
+              "metric-lg": ["JetBrains Mono"],
+              "display-lg-mobile": ["Inter"],
+              "headline-md": ["Inter"],
+              "body-md": ["Inter"],
+              "label-md": ["JetBrains Mono"],
+              "headline-sm": ["Inter"],
+              "headline-lg-mobile": ["Inter"],
+              "body-sm": ["Inter"],
+              "headline-lg": ["Inter"],
+            },
+            fontSize: {
+              "label-sm": [
+                "13px",
+                {
+                  lineHeight: "18px",
+                  letterSpacing: "0.03em",
+                  fontWeight: "400",
+                },
+              ],
+              "body-lg": ["18px", { lineHeight: "28px", fontWeight: "400" }],
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "56px",
+                  letterSpacing: "-0.025em",
+                  fontWeight: "600",
+                },
+              ],
+              "metric-lg": [
+                "28px",
+                {
+                  lineHeight: "34px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "500",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                {
+                  lineHeight: "38px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-md": [
+                "24px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-md": ["16px", { lineHeight: "26px", fontWeight: "400" }],
+              "label-md": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.03em",
+                  fontWeight: "500",
+                },
+              ],
+              "headline-sm": [
+                "18px",
+                {
+                  lineHeight: "26px",
+                  letterSpacing: "-0.01em",
+                  fontWeight: "600",
+                },
+              ],
+              "headline-lg-mobile": [
+                "26px",
+                {
+                  lineHeight: "32px",
+                  letterSpacing: "-0.015em",
+                  fontWeight: "600",
+                },
+              ],
+              "body-sm": ["14px", { lineHeight: "22px", fontWeight: "400" }],
+              "headline-lg": [
+                "36px",
+                {
+                  lineHeight: "44px",
+                  letterSpacing: "-0.02em",
+                  fontWeight: "600",
+                },
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      .material-symbols-outlined {
+        font-variation-settings:
+          "FILL" 0,
+          "wght" 400,
+          "GRAD" 0,
+          "opsz" 20;
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+
+      /* Responsive Breakpoints: 1920px, 1440px, 960px, 390px */
+      @media (min-width: 1920px) {
+        .responsive-container {
+          max-width: 1600px;
+          padding-left: 3rem;
+          padding-right: 3rem;
+        }
+        .hero-statement-scale {
+          font-size: 28px;
+          line-height: 36px;
+        }
+      }
+
+      @media (min-width: 1440px) and (max-width: 1919px) {
+        .responsive-container {
+          max-width: 1320px;
+          padding-left: 2rem;
+          padding-right: 2rem;
+        }
+        .hero-statement-scale {
+          font-size: 26px;
+          line-height: 34px;
+        }
+      }
+
+      @media (max-width: 960px) and (min-width: 768px) {
+        .responsive-container {
+          padding-left: 1.25rem;
+          padding-right: 1.25rem;
+        }
+        .compact-stage-pad {
+          padding: 1.25rem;
+        }
+        .compact-grid-gap {
+          gap: 1rem;
+        }
+      }
+
+      @media (max-width: 390px) {
+        body {
+          overflow-x: hidden;
+        }
+        .mobile-390-pad {
+          padding-left: 0.75rem;
+          padding-right: 0.75rem;
+        }
+        .hero-statement-scale {
+          font-size: 22px;
+          line-height: 30px;
+        }
+      }
+    </style>
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="bg-surface text-on-surface font-body-sm text-body-sm antialiased selection:bg-primary selection:text-on-primary overflow-x-hidden"
+  >
+    <!-- 1. COMPACT TOP HEADER BAR -->
+    <header
+      class="bg-surface-container-lowest dark:bg-inverse-surface border-b border-outline-variant dark:border-outline sticky top-0 z-40"
+    >
+      <div
+        class="responsive-container flex justify-between items-center w-full px-4 md:px-8 max-w-8xl mx-auto h-14 gap-4"
+      >
+        <div class="flex items-center gap-3 min-w-0">
+          <a
+            class="group inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-label-sm text-label-sm font-medium hover:bg-primary hover:text-on-primary hover:border-primary transition-colors duration-150 shrink-0"
+            href="../index.html"
+            aria-label="Back to Home"
+          >
+            <i
+              class="fa-solid fa-arrow-left text-[11px] transition-transform duration-150 group-hover:-translate-x-0.5"
+              aria-hidden="true"
+            ></i>
+            <span class="hidden sm:inline">Home</span>
+          </a>
+
+          <span
+            class="h-5 w-px bg-outline-variant shrink-0"
+            aria-hidden="true"
+          ></span>
+
+          <span
+            class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface font-bold tracking-tight truncate"
+          >
+            Outzidr Mobile PDP Redesign
+          </span>
+          <span
+            class="hidden sm:inline-flex items-center px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap"
+          >
+            UX &amp; Behavioral Strategy
+          </span>
+        </div>
+        <div class="hidden xl:flex items-center gap-2">
+          <span
+            class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant"
+          >
+            Product: eCommerce Apparel</span
+          >
+
+          <span
+            class="px-2.5 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant"
+          >
+            Note: Hypothetical Models</span
+          >
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <a
+            class="hidden md:inline-block font-label-sm text-label-sm text-on-surface-variant hover:text-on-surface transition-colors duration-150"
+            href="#benchmark-footer"
+            >Benchmarked -&nbsp;Baymard / NN/g</a
+          >
+        </div>
+      </div>
+    </header>
+    <!-- MOBILE STICKY PILL / DROPDOWN HEADER (<768px) -->
+    <div
+      class="md:hidden sticky top-14 z-30 bg-surface-container-lowest border-b border-outline-variant px-4 py-2.5 mobile-390-pad"
+    >
+      <button
+        class="w-full flex items-center justify-between px-3.5 py-2 rounded-full bg-surface-container-low border border-outline-variant text-on-surface font-body-sm text-body-sm font-medium"
+        id="mobile-index-trigger"
+        type="button"
+      >
+        <span class="truncate" id="mobile-active-label"
+          >Pillar 3 > 3.1 Similar Styles Bottom Sheet</span
+        >
+        <i
+          class="fa-solid fa-chevron-down text-on-surface-variant text-[13px] ml-2"
+        ></i>
+      </button>
+    </div>
+    <!-- MAIN WORKSPACE: PINNED GROUP RAIL + READING STAGE -->
+    <main
+      class="responsive-container max-w-8xl mx-auto px-0 md:px-8 pt-0 md:pt-6 pb-6"
+    >
+      <div
+        class="bg-surface-container-lowest md:border md:border-outline-variant md:rounded-2xl overflow-hidden flex flex-col lg:flex-row lg:h-[calc(100vh-148px)] lg:min-h-[640px]"
+      >
+        <!-- 2. LEFT PINNED GROUP RAIL (~30% width on desktop) -->
+        <aside
+          class="hidden md:flex flex-col w-full lg:w-[30%] bg-surface dark:bg-inverse-surface border-b lg:border-b-0 lg:border-r border-outline-variant dark:border-outline px-6 py-6 overflow-y-auto no-scrollbar shrink-0"
+        >
+          <div class="flex items-center justify-between pb-4">
+            <div>
+              <h2
+                class="text-headline-sm font-headline-sm text-on-surface dark:text-inverse-on-surface font-bold"
+                style="
+                  font-size: 19px;
+                  line-height: 1.3;
+                  letter-spacing: -0.015em;
+                "
+              >
+                Case Study Index
+              </h2>
+              <p
+                class="font-label-sm text-label-sm text-on-surface-variant mt-0.5"
+              >
+                3 Pillars • 8 Topics
+              </p>
+            </div>
+          </div>
+          <nav class="flex flex-col" id="desktop-rail-nav">
+            <!-- PILLAR 1 -->
+            <div class="pt-6 border-t border-outline-variant">
+              <p
+                class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3"
+              >
+                Pillar 1: Core PDP Flows
+              </p>
+              <ul class="space-y-1">
+                <li>
+                  <button
+                    class="rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150"
+                    data-topic="1.1"
+                  >
+                    <i
+                      class="fa-solid fa-layer-group text-sm mt-1 shrink-0"
+                    ></i>
+                    <span class="font-body-sm text-body-sm leading-snug"
+                      >1.1 Repeating Sticky Bars vs. Reassurance Stack</span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150"
+                    data-topic="1.2"
+                  >
+                    <i class="fa-solid fa-palette text-sm mt-1 shrink-0"></i>
+                    <span class="font-body-sm text-body-sm leading-snug"
+                      >1.2 Color Swatches vs. Apparel + Model Thumbnails</span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150"
+                    data-topic="1.3"
+                  >
+                    <i
+                      class="fa-solid fa-magnifying-glass-plus text-sm mt-1 shrink-0"
+                    ></i>
+                    <span class="font-body-sm text-body-sm leading-snug"
+                      >1.3 Static Spec Strip vs. Texture Close-Up Overlay</span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150"
+                    data-topic="1.4"
+                  >
+                    <i
+                      class="fa-solid fa-map-location-dot text-sm mt-1 shrink-0"
+                    ></i>
+                    <span class="font-body-sm text-body-sm leading-snug"
+                      >1.4 Disconnected Store Banner vs. Offline Map &amp;
+                      Pincode</span
+                    >
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- PILLAR 2 -->
+            <div class="pt-6 mt-6 border-t border-outline-variant">
+              <p
+                class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3"
+              >
+                Pillar 2: Sizing &amp; Size Churn
+              </p>
+              <ul class="space-y-1">
+                <li>
+                  <button
+                    class="rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150"
+                    data-topic="2.1"
+                  >
+                    <i class="fa-solid fa-ruler text-sm mt-1 shrink-0"></i>
+                    <span class="font-body-sm text-body-sm leading-snug"
+                      >2.1 Split IN / CM Size Guide Architecture</span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150"
+                    data-topic="2.2"
+                  >
+                    <i class="fa-solid fa-sliders text-sm mt-1 shrink-0"></i>
+                    <span class="font-body-sm text-body-sm leading-snug"
+                      >2.2 Find My Size — 4-State Progressive Flow</span
+                    >
+                  </button>
+                </li>
+              </ul>
+            </div>
+            <!-- PILLAR 3 -->
+            <div class="pt-6 mt-6 border-t border-outline-variant">
+              <p
+                class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest mb-3"
+              >
+                Pillar 3: Discovery &amp; Conversion
+              </p>
+              <ul class="space-y-1">
+                <li>
+                  <button
+                    class="rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-primary dark:text-inverse-primary font-semibold bg-surface-container-lowest border border-outline-variant border-l-2 border-l-primary transition-colors duration-150"
+                    data-topic="3.1"
+                  >
+                    <i class="fa-solid fa-clone text-sm mt-1 shrink-0"></i>
+                    <span class="font-body-sm text-body-sm leading-snug"
+                      >3.1 Similar Styles Bottom Sheet (State 1 &amp; 2)</span
+                    >
+                  </button>
+                </li>
+                <li>
+                  <button
+                    class="rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150"
+                    data-topic="3.2"
+                  >
+                    <i
+                      class="fa-solid fa-bag-shopping text-sm mt-1 shrink-0"
+                    ></i>
+                    <span class="font-body-sm text-body-sm leading-snug"
+                      >3.2 Add-to-Bag Commitment Threshold</span
+                    >
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </nav>
+        </aside>
+        <!-- 3. RIGHT READING STAGE (~70% width on desktop) -->
+        <section
+          class="w-full lg:w-[70%] bg-surface-container-lowest flex flex-col justify-between p-5 md:p-8 compact-stage-pad mobile-390-pad overflow-y-auto no-scrollbar"
+        >
+          <div class="space-y-5">
+            <!-- Top Bar inside stage -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <p
+                class="font-label-sm text-label-sm text-on-surface-variant"
+                id="stage-breadcrumb"
+              >
+                Pillar 3: Discovery &amp; Conversion › 3.1 Similar Styles Bottom
+                Sheet (State 1 &amp; 2)
+              </p>
+              <div
+                class="flex flex-wrap items-center gap-1.5"
+                id="stage-ux-laws"
+              >
+                <span
+                  class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant"
+                  >Contextual Recovery</span
+                ><span
+                  class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant"
+                  >Zeigarnik Effect</span
+                >
+              </div>
+            </div>
+            <!-- Hero Scannable Statement -->
+            <h1
+              class="font-headline-md text-headline-md hero-statement-scale text-on-surface tracking-tight font-bold"
+              id="stage-hero-statement"
+              style="
+                font-size: clamp(22px, 2.2vw, 30px);
+                line-height: 1.2;
+                letter-spacing: -0.02em;
+              "
+            >
+              A contextual bottom sheet rescues out-of-stock or price-hesitant
+              sessions without forcing a full-page back navigation.
+            </h1>
+            <!-- SIDE-BY-SIDE VISUAL COMPARISON -->
+            <div
+              class="grid grid-cols-1 md:grid-cols-2 gap-6 compact-grid-gap pt-1"
+            >
+              <!-- Left Frame: OLD UI -->
+              <div
+                class="bg-surface rounded-2xl border border-outline-variant p-4 flex flex-col gap-3.5"
+              >
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-sm text-label-sm font-medium"
+                  >
+                    OLD UI — Problem
+                  </span>
+                  <span
+                    class="font-label-sm text-label-sm text-on-surface-variant"
+                    >Baseline Audit</span
+                  >
+                </div>
+                <div
+                  class="w-full max-w-[240px] mx-auto aspect-[9/16] rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest"
+                >
+                  <img
+                    class="w-full h-full object-cover"
+                    data-alt="Minimalist editorial mobile e-commerce product detail page screenshot showing an older cluttered layout for a black fringed dress. The screen features repeating sticky wishlist and add-to-cart bars overlapping product photography, rendered in a clean high-key light mode palette of crisp whites, soft grays, and subtle rose problem highlights."
+                    id="old-ui-img"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAwP5mdXjlNWMpVjxnb2SXrgh8qwqKQkReiUblMY5dpNRCG8u0p7RXFdFlPzh6W87FBbA-XPRW3pO3NVYoG_fxU6nTEcwa09vMSPnPpxyYCXwTaFWw3HMDsMjWjeSu-35fJb4xObzGw5wiGeXj9p5hrZ4jYCNvaoGHpO3fNPmr2Qy8OE5Fl6HJolv4sYWSkDUYvT3irF7dgUtUD39WTmJPVJkyqPBjfRUW_SUkj4mFU"
+                  />
+                </div>
+                <ul
+                  class="space-y-1.5 font-body-sm text-body-sm text-on-surface-variant"
+                >
+                  <li class="flex items-start gap-2">
+                    <span class="font-label-sm text-label-sm text-error mt-0.5"
+                      >•</span
+                    >
+                    <span id="old-ui-flaw"
+                      ><strong class="text-on-surface font-medium"
+                        >Flaw:</strong
+                      >
+                      Out-of-stock sizes or price hesitation lead to dead-end
+                      exits.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="font-label-sm text-label-sm text-error mt-0.5"
+                      >•</span
+                    >
+                    <span id="old-ui-loss"
+                      ><strong class="text-on-surface font-medium"
+                        >User/Business Loss:</strong
+                      >
+                      Lost session value and high bounce rate from PDP.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+              <!-- Right Frame: NEW / PROPOSED UI -->
+              <div
+                class="bg-surface rounded-2xl border border-outline-variant p-4 flex flex-col gap-3.5"
+              >
+                <div class="flex items-center justify-between">
+                  <span
+                    class="px-2.5 py-1 rounded-full bg-secondary-container text-on-surface font-label-sm text-label-sm font-medium"
+                  >
+                    NEW / PROPOSED UI — Solution
+                  </span>
+                  <span
+                    class="font-label-sm text-label-sm text-on-surface-variant"
+                    >Redesigned Flow</span
+                  >
+                </div>
+                <div
+                  class="w-full max-w-[240px] mx-auto aspect-[9/16] rounded-xl overflow-hidden border border-outline-variant bg-surface-container-lowest"
+                >
+                  <img
+                    alt="Outzidr Mobile PDP"
+                    class="object-cover object-top w-full h-full"
+                    id="new-ui-img"
+                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnxZAwZav4vKnuOnm6ySt2Ak1TzXDrwkAsRtKNn5PergVXQo4akvECszDTG1Mu8WtFIoGthG7y7diK9hNIwrvtGQ8oO6YlYfcSvsun3DEFC4cgyUqzIW1v5mxKB8AAvnVX9SZWeP0Lfw2EzCBprOr0WSKX7n3ExlkZhEHo6c4qJZm7LhOwTkF1WlaeQxZluf7JS-ZkYc0hm9E4F5TRzkDBDoSTCR8Bwg5tc14Q-serOdLss7f9bmfq4A"
+                  />
+                </div>
+                <ul
+                  class="space-y-1.5 font-body-sm text-body-sm text-on-surface-variant"
+                >
+                  <li class="flex items-start gap-2">
+                    <span
+                      class="font-label-sm text-label-sm text-primary mt-0.5"
+                      >•</span
+                    >
+                    <span id="new-ui-law"
+                      ><strong class="text-on-surface font-medium"
+                        >UX Law Applied:</strong
+                      >
+                      Contextual Recovery via 2-state bottom sheet
+                      comparison.</span
+                    >
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span
+                      class="font-label-sm text-label-sm text-primary mt-0.5"
+                      >•</span
+                    >
+                    <span id="new-ui-gain"
+                      ><strong class="text-on-surface font-medium"
+                        >Proposed UX &amp; Confidence Gain:</strong
+                      >
+                      Rescues +3% to +6% of otherwise lost sessions.</span
+                    >
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <!-- BOTTOM MINI DATA / OUTCOME STRIP -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+              <div
+                class="bg-surface rounded-xl border border-outline-variant p-3.5"
+              >
+                <p class="font-label-sm text-label-sm text-on-surface-variant">
+                  User Friction Reduced
+                </p>
+                <p
+                  class="font-body-md text-body-md font-semibold text-on-surface mt-1"
+                  id="metric-friction"
+                >
+                  Dead-end exits prevented
+                </p>
+              </div>
+              <div
+                class="bg-surface rounded-xl border border-outline-variant p-3.5"
+              >
+                <p class="font-label-sm text-label-sm text-on-surface-variant">
+                  UX Law / Mechanism
+                </p>
+                <p
+                  class="font-body-md text-body-md font-semibold text-on-surface mt-1"
+                  id="metric-law"
+                >
+                  Contextual Recovery
+                </p>
+              </div>
+              <div
+                class="bg-surface rounded-xl border border-outline-variant p-3.5"
+              >
+                <p class="font-label-sm text-label-sm text-on-surface-variant">
+                  Hypothetical Impact
+                </p>
+                <p
+                  class="font-body-md text-body-md font-semibold text-on-surface mt-1"
+                  id="metric-impact"
+                >
+                  +3% to +6% rescued lift*
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- STAGE FOOTER NAVIGATION -->
+          <div
+            class="flex items-center justify-between pt-5 mt-5 border-t border-outline-variant"
+          >
+            <button
+              class="px-4 py-2 rounded-full border border-outline-variant bg-surface-container-lowest font-label-sm text-label-sm text-on-surface-variant disabled:opacity-40 disabled:cursor-not-allowed hover:border-primary hover:text-primary transition-colors duration-150"
+              id="prev-btn"
+              type="button"
+            >
+              <i class="fa-solid fa-arrow-left mr-1.5"></i> Previous
+            </button>
+            <span
+              class="font-label-sm text-label-sm text-on-surface-variant"
+              id="stage-counter"
+              >7 of 8</span
+            >
+            <button
+              class="px-4 py-2 rounded-full bg-primary text-on-primary font-label-sm text-label-sm hover:opacity-90 transition-opacity duration-150"
+              id="next-btn"
+              type="button"
+            >
+              Next: 3.2 →
+            </button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <!-- 4. OVERALL BENCHMARK & DATA VISUALIZATION FOOTER SECTION -->
+    <footer
+      class="responsive-container max-w-8xl mx-auto px-4 md:px-8 pb-8 mobile-390-pad"
+      id="benchmark-footer"
+    >
+      <div
+        class="bg-surface-container-lowest border border-outline-variant rounded-2xl p-5 md:p-6"
+      >
+        <div
+          class="flex flex-col md:flex-row md:items-center justify-between gap-2 pb-4 border-b border-outline-variant"
+        >
+          <div>
+            <h3
+              class="font-headline-sm text-headline-sm text-on-surface font-bold"
+              style="
+                font-size: 19px;
+                line-height: 1.3;
+                letter-spacing: -0.015em;
+              "
+            >
+              Overall Benchmark &amp; Modeled Impact
+            </h3>
+            <p class="font-body-sm text-body-sm text-on-surface-variant">
+              Industry Baseline:
+              <strong class="text-on-surface font-medium"
+                >Baymard Average Cart Abandonment: 70.22%</strong
+              >
+            </p>
+          </div>
+          <span
+            class="px-3 py-1 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant self-start md:self-center"
+          >
+            Hypothetical Modeled Shifts
+          </span>
+        </div>
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 compact-grid-gap py-4"
+        >
+          <!-- Bar 1 -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline">
+              <span class="font-label-sm text-label-sm text-on-surface-variant"
+                >Size-Exchange Churn</span
+              >
+              <span
+                class="font-metric-lg text-body-md font-semibold text-on-surface"
+                >-15% to -25%</span
+              >
+            </div>
+            <div
+              class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden"
+            >
+              <div class="h-full bg-primary rounded-full w-3/4"></div>
+            </div>
+          </div>
+          <!-- Bar 2 -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline">
+              <span class="font-label-sm text-label-sm text-on-surface-variant"
+                >Fabric/Quality Returns</span
+              >
+              <span
+                class="font-metric-lg text-body-md font-semibold text-on-surface"
+                >-10% to -15%</span
+              >
+            </div>
+            <div
+              class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden"
+            >
+              <div class="h-full bg-primary rounded-full w-1/2"></div>
+            </div>
+          </div>
+          <!-- Bar 3 -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline">
+              <span class="font-label-sm text-label-sm text-on-surface-variant"
+                >PDP-to-Bag Progression</span
+              >
+              <span
+                class="font-metric-lg text-body-md font-semibold text-on-surface"
+                >+4% to +8%</span
+              >
+            </div>
+            <div
+              class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden"
+            >
+              <div class="h-full bg-secondary rounded-full w-2/5"></div>
+            </div>
+          </div>
+          <!-- Bar 4 -->
+          <div class="space-y-1.5">
+            <div class="flex justify-between items-baseline">
+              <span class="font-label-sm text-label-sm text-on-surface-variant"
+                >Rescued-Session Lift</span
+              >
+              <span
+                class="font-metric-lg text-body-md font-semibold text-on-surface"
+                >+3% to +6%</span
+              >
+            </div>
+            <div
+              class="w-full h-2 rounded-full bg-surface-container-low overflow-hidden"
+            >
+              <div class="h-full bg-secondary rounded-full w-1/3"></div>
+            </div>
+          </div>
+        </div>
+        <p
+          class="font-label-sm text-label-sm text-on-surface-variant pt-3 border-t border-outline-variant"
+        >
+          <svg
+            class="inline-block w-3.5 h-3.5 mr-1.5 -mt-0.5 shrink-0"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 16v-4"></path>
+            <path d="M12 8h.01"></path>
+          </svg>
+          No live Outzidr telemetry used. Modeled hypotheses anchored to Baymard
+          Institute &amp; Nielsen Norman Group (NN/g) e-commerce usability
+          benchmarks.
+        </p>
+      </div>
+    </footer>
+    <!-- MOBILE BOTTOM SHEET INDEX -->
+    <div
+      class="fixed inset-0 bg-primary/40 z-50 hidden md:hidden"
+      id="mobile-sheet-backdrop"
+    >
+      <div
+        class="fixed bottom-0 inset-x-0 bg-surface-container-lowest rounded-t-2xl border-t border-outline-variant p-5 max-h-[80vh] overflow-y-auto"
+        id="mobile-sheet"
+      >
+        <div
+          class="flex items-center justify-between pb-3 border-b border-outline-variant"
+        >
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">
+            Case Study Index
+          </h3>
+          <button
+            class="p-1 rounded-full hover:bg-surface-container-low"
+            id="mobile-sheet-close"
+            type="button"
+          >
+            <i class="fa-solid fa-xmark text-on-surface"></i>
+          </button>
+        </div>
+        <div class="py-3 space-y-2" id="mobile-sheet-list">
+          <button
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+            type="button"
+          >
+            Pillar 1: Core PDP Flows › 1.1 Repeating Sticky Bars vs. Reassurance
+            Stack</button
+          ><button
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+            type="button"
+          >
+            Pillar 1: Core PDP Flows › 1.2 Color Swatches vs. Apparel + Model
+            Thumbnails</button
+          ><button
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+            type="button"
+          >
+            Pillar 1: Core PDP Flows › 1.3 Static Spec Strip vs. Texture
+            Close-Up Overlay</button
+          ><button
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+            type="button"
+          >
+            Pillar 1: Core PDP Flows › 1.4 Disconnected Store Banner vs. Offline
+            Map &amp; Pincode</button
+          ><button
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+            type="button"
+          >
+            Pillar 2: Sizing &amp; Size Churn › 2.1 Split IN / CM Size Guide
+            Architecture</button
+          ><button
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+            type="button"
+          >
+            Pillar 2: Sizing &amp; Size Churn › 2.2 Find My Size — 4-State
+            Progressive Flow</button
+          ><button
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+            type="button"
+          >
+            Pillar 3: Discovery &amp; Conversion › 3.1 Similar Styles Bottom
+            Sheet (State 1 &amp; 2)</button
+          ><button
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+            type="button"
+          >
+            Pillar 3: Discovery &amp; Conversion › 3.2 Add-to-Bag Commitment
+            Threshold</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 1: Core PDP Flows › 1.1 Repeating Sticky Bars vs. Reassurance
+            Stack</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 1: Core PDP Flows › 1.2 Color Swatches vs. Apparel + Model
+            Thumbnails</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 1: Core PDP Flows › 1.3 Static Spec Strip vs. Texture
+            Close-Up Overlay</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 1: Core PDP Flows › 1.4 Disconnected Store Banner vs. Offline
+            Map &amp; Pincode</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 2: Sizing &amp; Size Churn › 2.1 Split IN / CM Size Guide
+            Architecture</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 2: Sizing &amp; Size Churn › 2.2 Find My Size — 4-State
+            Progressive Flow</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 3: Discovery &amp; Conversion › 3.1 Similar Styles Bottom
+            Sheet (State 1 &amp; 2)</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 3: Discovery &amp; Conversion › 3.2 Add-to-Bag Commitment
+            Threshold</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 1: Core PDP Flows › 1.1 Repeating Sticky Bars vs. Reassurance
+            Stack</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 1: Core PDP Flows › 1.2 Color Swatches vs. Apparel + Model
+            Thumbnails</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 1: Core PDP Flows › 1.3 Static Spec Strip vs. Texture
+            Close-Up Overlay</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 1: Core PDP Flows › 1.4 Disconnected Store Banner vs. Offline
+            Map &amp; Pincode</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 2: Sizing &amp; Size Churn › 2.1 Split IN / CM Size Guide
+            Architecture</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 2: Sizing &amp; Size Churn › 2.2 Find My Size — 4-State
+            Progressive Flow</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 3: Discovery &amp; Conversion › 3.1 Similar Styles Bottom
+            Sheet (State 1 &amp; 2)</button
+          ><button
+            type="button"
+            class="w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low"
+          >
+            Pillar 3: Discovery &amp; Conversion › 3.2 Add-to-Bag Commitment
+            Threshold
+          </button>
+        </div>
+      </div>
+    </div>
+    <script>
+      const topics = [
+        {
+          id: "1.1",
+          shortLabel: "Pillar 1 › 1.1 Repeating Sticky Bars",
+          breadcrumb:
+            "Pillar 1: Core PDP Flows › 1.1 Repeating Sticky Bars vs. Reassurance Stack",
+          laws: [
+            "Signal-to-Noise Ratio",
+            "Proximity (Gestalt)",
+            "Loss Aversion",
+          ],
+          hero: "Eliminating 7× repeating sticky bars in favor of a single anchored reassurance stack reduces visual occlusion and lifts modeled PDP-to-bag progression by +4% to +8%.",
+          oldImg:
+            "https://lh3.googleusercontent.com/aida-public/AB6AXuAwP5mdXjlNWMpVjxnb2SXrgh8qwqKQkReiUblMY5dpNRCG8u0p7RXFdFlPzh6W87FBbA-XPRW3pO3NVYoG_fxU6nTEcwa09vMSPnPpxyYCXwTaFWw3HMDsMjWjeSu-35fJb4xObzGw5wiGeXj9p5hrZ4jYCNvaoGHpO3fNPmr2Qy8OE5Fl6HJolv4sYWSkDUYvT3irF7dgUtUD39WTmJPVJkyqPBjfRUW_SUkj4mFU",
+          oldAlt: "1.1 Old UI — Repeating sticky wishlist and add-to-cart bars",
+          newImg: "./Redesigned/fixed-btn-reassurance.png",
+          newAlt: "1.1 New UI — Anchored reassurance stack above single CTA",
+          oldFlaw:
+            "Sticky WISHLIST + ADD TO CART bar repeats ~7× across photos, store cards & cross-sells.",
+          oldLoss: "Constant visual occlusion & lower PDP-to-bag progression.",
+          newLaw:
+            "Signal-to-Noise Ratio, Proximity & Loss Aversion at decision point.",
+          newGain:
+            "Uninterrupted browsing + instant risk-reversal above single CTA.",
+          friction: "7× sticky occlusion removed",
+          mechanism: "Signal-to-Noise & Loss Aversion",
+          impact: "+4% to +8% modeled lift*",
+        },
+        {
+          id: "1.2",
+          shortLabel: "Pillar 1 › 1.2 Apparel + Model Thumbnails",
+          breadcrumb:
+            "Pillar 1: Core PDP Flows › 1.2 Color Swatches vs. Apparel + Model Thumbnails",
+          laws: ["Recognition over Recall", "Visual Anchoring"],
+          hero: "Replacing abstract color dots with dual apparel + model thumbnails eliminates guesswork and improves variant selection confidence.",
+          oldImg: "./images/1-2-old.png",
+          oldAlt: "1.2 Old UI — Flat color swatch circles",
+          newImg: "./Redesigned/color swatches.png",
+          newAlt: "1.2 New UI — Apparel and model micro-thumbnails",
+          oldFlaw:
+            "Abstract flat color circles fail to communicate fabric sheen or drape.",
+          oldLoss:
+            "Higher variant mis-clicks and pogo-sticking between product pages.",
+          newLaw:
+            "Recognition over Recall (NN/g) with real-garment micro-thumbnails.",
+          newGain:
+            "Immediate visual confirmation of silhouette and color accuracy.",
+          friction: "Variant guesswork eliminated",
+          mechanism: "Recognition over Recall",
+          impact: "+3% to +5% variant clarity*",
+        },
+        {
+          id: "1.3",
+          shortLabel: "Pillar 1 › 1.3 Texture Close-Up Overlay",
+          breadcrumb:
+            "Pillar 1: Core PDP Flows › 1.3 Static Spec Strip vs. Texture Close-Up Overlay",
+          laws: ["Tactile Compensation", "Progressive Disclosure"],
+          hero: "Surfacing a 1-tap macro texture overlay bridges the physical-digital sensory gap and reduces fabric-related returns by -10% to -15%.",
+          oldImg: "./images/1-3-old.png",
+          oldAlt: "1.3 Old UI — Static text-only fabric specification strip",
+          newImg: "./Redesigned/Texture - Close up.png",
+          newAlt: "1.3 New UI — 1-tap macro fabric texture close-up overlay",
+          oldFlaw:
+            "Static text-only fabric specs ('100% Polyester') lack tactile reassurance.",
+          oldLoss: "Elevated fabric/quality mismatch returns post-delivery.",
+          newLaw:
+            "Progressive Disclosure + Tactile Compensation via macro zoom.",
+          newGain: "High-res weave inspection without leaving the PDP gallery.",
+          friction: "Sensory gap bridged",
+          mechanism: "Tactile Compensation",
+          impact: "-10% to -15% fabric returns*",
+        },
+        {
+          id: "1.4",
+          shortLabel: "Pillar 1 › 1.4 Offline Map & Pincode",
+          breadcrumb:
+            "Pillar 1: Core PDP Flows › 1.4 Disconnected Store Banner vs. Offline Map & Pincode",
+          laws: ["Local Relevance", "Frictionless Utility"],
+          hero: "Integrating live pincode delivery ETA with nearby offline store stock turns a dead-end banner into an omnichannel conversion driver.",
+          oldImg: "./images/1-4-old.png",
+          oldAlt: "1.4 Old UI — Disconnected generic store banner",
+          newImg: "./Redesigned/pincode.png",
+          newAlt: "1.4 New UI — Inline pincode ETA and offline store map",
+          oldFlaw:
+            "Generic store banner lacks stock visibility or delivery date clarity.",
+          oldLoss: "Urgent shoppers abandon due to unknown delivery timelines.",
+          newLaw:
+            "Frictionless Utility with inline pincode + store availability.",
+          newGain:
+            "Instant delivery certainty or same-day store pickup option.",
+          friction: "Delivery ambiguity removed",
+          mechanism: "Local Relevance & Utility",
+          impact: "+2% to +4% urgent orders*",
+        },
+        {
+          id: "2.1",
+          shortLabel: "Pillar 2 › 2.1 Split IN / CM Size Guide",
+          breadcrumb:
+            "Pillar 2: Sizing & Size Churn › 2.1 Split IN / CM Size Guide Architecture",
+          laws: ["Cognitive Load Theory", "Chunking"],
+          hero: "Separating cluttered dual-unit tables into a clean IN / CM toggle reduces cognitive load and curbs size-exchange churn by -15% to -25%.",
+          oldImg: "./images/2-1-old.png",
+          oldAlt: "2.1 Old UI — Dense dual-unit size chart",
+          newImg: "./Redesigned/find my size split.png",
+          newAlt: "2.1 New UI — Split IN and CM toggle size guide",
+          oldFlaw:
+            "Dense, multi-unit size table forces mental math on mobile viewports.",
+          oldLoss: "High size-exchange churn and bracket-buying behavior.",
+          newLaw: "Cognitive Load Theory & Chunking via clean unit toggle.",
+          newGain: "Scannable garment vs. body measurements in 1 tap.",
+          friction: "Mental math eliminated",
+          mechanism: "Cognitive Load & Chunking",
+          impact: "-15% to -25% size churn*",
+        },
+        {
+          id: "2.2",
+          shortLabel: "Pillar 2 › 2.2 Find My Size Flow",
+          breadcrumb:
+            "Pillar 2: Sizing & Size Churn › 2.2 Find My Size — 4-State Progressive Flow",
+          laws: ["Progressive Disclosure", "Endowment Effect"],
+          hero: "A 4-state progressive fit finder personalizes size recommendations in under 15 seconds, boosting first-time buyer confidence.",
+          oldImg: "./images/2-2-old.png",
+          oldAlt: "2.2 Old UI — Unguided size selector",
+          newImg: "./Redesigned/closer size.png",
+          newAlt: "2.2 New UI — 4-state progressive Find My Size flow",
+          oldFlaw:
+            "No guided fit recommendation for shoppers unsure between S and M.",
+          oldLoss: "Cart abandonment at the size-selection step.",
+          newLaw:
+            "Progressive Disclosure (4-step) + personalized fit confidence.",
+          newGain:
+            "Tailored size badge persisted directly on the PDP selector.",
+          friction: "Size indecision resolved",
+          mechanism: "Progressive Disclosure",
+          impact: "-15% to -25% size churn*",
+        },
+        {
+          id: "3.1",
+          shortLabel: "Pillar 3 › 3.1 Similar Styles Bottom Sheet",
+          breadcrumb:
+            "Pillar 3: Discovery & Conversion › 3.1 Similar Styles Bottom Sheet (State 1 & 2)",
+          laws: ["Contextual Recovery", "Zeigarnik Effect"],
+          hero: "A contextual bottom sheet rescues out-of-stock or price-hesitant sessions without forcing a full-page back navigation.",
+          oldImg: "./images/3-1-old.png",
+          oldAlt: "3.1 Old UI — Dead-end out-of-stock PDP state",
+          newImg: "./Redesigned/similar styles.png",
+          newAlt: "3.1 New UI — 2-state Similar Styles bottom sheet",
+          oldFlaw:
+            "Out-of-stock sizes or price hesitation lead to dead-end exits.",
+          oldLoss: "Lost session value and high bounce rate from PDP.",
+          newLaw: "Contextual Recovery via 2-state bottom sheet comparison.",
+          newGain: "Rescues +3% to +6% of otherwise lost sessions.",
+          friction: "Dead-end exits prevented",
+          mechanism: "Contextual Recovery",
+          impact: "+3% to +6% rescued lift*",
+        },
+        {
+          id: "3.2",
+          shortLabel: "Pillar 3 › 3.2 Add-to-Bag Threshold",
+          breadcrumb:
+            "Pillar 3: Discovery & Conversion › 3.2 Add-to-Bag Commitment Threshold",
+          laws: ["Fitts's Law", "Micro-Feedback"],
+          hero: "Refining the Add-to-Bag commitment threshold with clear size validation and instant bag feedback prevents accidental taps and builds momentum.",
+          oldImg: "./images/3-2-old.png",
+          oldAlt: "3.2 Old UI — Unvalidated Add-to-Bag CTA",
+          newImg: "./Redesigned/threshold.png",
+          newAlt: "3.2 New UI — Size-validated Add-to-Bag with micro-feedback",
+          oldFlaw:
+            "Unvalidated CTA taps or silent cart additions confuse mobile users.",
+          oldLoss: "Drop-off between PDP and Checkout.",
+          newLaw: "Fitts's Law + immediate visual micro-feedback.",
+          newGain: "Crisp size prompt + smooth bag confirmation state.",
+          friction: "Silent state errors removed",
+          mechanism: "Fitts's Law & Feedback",
+          impact: "+4% to +8% bag progression*",
+        },
+      ];
+
+      let currentIndex = 0;
+
+      const railItems = document.querySelectorAll(".rail-item");
+      const prevBtn = document.getElementById("prev-btn");
+      const nextBtn = document.getElementById("next-btn");
+      const stageCounter = document.getElementById("stage-counter");
+      const mobileActiveLabel = document.getElementById("mobile-active-label");
+      const mobileTrigger = document.getElementById("mobile-index-trigger");
+      const mobileBackdrop = document.getElementById("mobile-sheet-backdrop");
+      const mobileClose = document.getElementById("mobile-sheet-close");
+      const mobileList = document.getElementById("mobile-sheet-list");
+      const oldUiImg = document.getElementById("old-ui-img");
+      const newUiImg = document.getElementById("new-ui-img");
+
+      // Add subtle fade transition to both preview images
+      oldUiImg.classList.add("transition-opacity", "duration-200");
+      newUiImg.classList.add("transition-opacity", "duration-200");
+
+      // Clean fallback placeholder SVG so you can verify swaps before adding all 16 screenshots
+      function createFallbackSvg(topicId, variant, filePath) {
+        const isOld = variant === "OLD UI";
+        const badgeBg = isOld ? "#ffdad6" : "#e1dfdf";
+        const badgeText = isOld ? "#93000a" : "#1a1c1c";
+        const svg = `
+      <svg xmlns="http://www.w3.org/2000/svg" width="270" height="480" viewBox="0 0 270 480">
+        <rect width="270" height="480" fill="#f3f3f3"/>
+        <rect x="16" y="16" width="238" height="448" rx="16" fill="#ffffff" stroke="#c4c7c7" stroke-dasharray="4 4"/>
+        <rect x="75" y="185" width="120" height="28" rx="14" fill="${badgeBg}"/>
+        <text x="135" y="203" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="${badgeText}">${variant}</text>
+        <text x="135" y="246" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#1a1c1c">Topic ${topicId}</text>
+        <text x="135" y="274" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" fill="#5e5e5e">${filePath}</text>
+      </svg>`;
+        return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+      }
+
+      function swapImage(imgEl, src, alt, topicId, variant) {
+        imgEl.classList.add("opacity-0");
+        imgEl.alt = alt;
+
+        imgEl.onload = () => {
+          imgEl.classList.remove("opacity-0");
+        };
+
+        imgEl.onerror = () => {
+          imgEl.onerror = null; // prevent infinite loop
+          imgEl.src = createFallbackSvg(topicId, variant, src);
+        };
+
+        imgEl.src = src;
+
+        // Handle already-cached images
+        if (imgEl.complete && imgEl.naturalWidth > 0) {
+          imgEl.classList.remove("opacity-0");
+        }
+      }
+
+      function renderTopic(index) {
+        currentIndex = index;
+        const t = topics[index];
+
+        document.getElementById("stage-breadcrumb").textContent = t.breadcrumb;
+        document.getElementById("stage-hero-statement").textContent = t.hero;
+        document.getElementById("old-ui-flaw").innerHTML =
+          `<strong class="text-on-surface font-medium">Flaw:</strong> ${t.oldFlaw}`;
+        document.getElementById("old-ui-loss").innerHTML =
+          `<strong class="text-on-surface font-medium">User/Business Loss:</strong> ${t.oldLoss}`;
+        document.getElementById("new-ui-law").innerHTML =
+          `<strong class="text-on-surface font-medium">UX Law Applied:</strong> ${t.newLaw}`;
+        document.getElementById("new-ui-gain").innerHTML =
+          `<strong class="text-on-surface font-medium">Proposed UX &amp; Confidence Gain:</strong> ${t.newGain}`;
+        document.getElementById("metric-friction").textContent = t.friction;
+        document.getElementById("metric-law").textContent = t.mechanism;
+        document.getElementById("metric-impact").textContent = t.impact;
+
+        // Swap both Old and New UI images for the selected topic
+        swapImage(oldUiImg, t.oldImg, t.oldAlt, t.id, "OLD UI");
+        swapImage(newUiImg, t.newImg, t.newAlt, t.id, "NEW UI");
+
+        const lawsContainer = document.getElementById("stage-ux-laws");
+        lawsContainer.innerHTML = t.laws
+          .map(
+            (law) =>
+              `<span class="px-2.5 py-0.5 rounded-full bg-surface-container-low border border-outline-variant font-label-sm text-label-sm text-on-surface-variant">${law}</span>`,
+          )
+          .join("");
+
+        railItems.forEach((btn, i) => {
+          if (i === index) {
+            btn.className =
+              "rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-primary dark:text-inverse-primary font-semibold bg-surface-container-lowest border border-outline-variant border-l-2 border-l-primary transition-colors duration-150";
+          } else {
+            btn.className =
+              "rail-item w-full text-left px-3 py-2 rounded-xl flex items-start gap-2.5 text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low transition-colors duration-150";
+          }
+        });
+
+        // Keep mobile sheet active highlight in sync
+        mobileList.querySelectorAll("button").forEach((btn, i) => {
+          if (i === index) {
+            btn.className =
+              "w-full text-left px-3.5 py-2.5 rounded-xl border border-primary bg-surface-container-low font-body-sm text-body-sm font-semibold text-primary";
+          } else {
+            btn.className =
+              "w-full text-left px-3.5 py-2.5 rounded-xl border border-outline-variant bg-surface font-body-sm text-body-sm text-on-surface hover:bg-surface-container-low";
+          }
+        });
+
+        mobileActiveLabel.textContent = t.shortLabel;
+        stageCounter.textContent = `${index + 1} of ${topics.length}`;
+        prevBtn.disabled = index === 0;
+        if (index === topics.length - 1) {
+          nextBtn.disabled = true;
+          nextBtn.textContent = "End of Case Study";
+        } else {
+          nextBtn.disabled = false;
+          nextBtn.textContent = `Next: ${topics[index + 1].id} →`;
+        }
+      }
+
+      railItems.forEach((btn, idx) => {
+        btn.addEventListener("click", () => renderTopic(idx));
+      });
+
+      prevBtn.addEventListener("click", () => {
+        if (currentIndex > 0) renderTopic(currentIndex - 1);
+      });
+
+      nextBtn.addEventListener("click", () => {
+        if (currentIndex < topics.length - 1) renderTopic(currentIndex + 1);
+      });
+
+      // Clear duplicated static buttons before populating mobile bottom sheet
+      mobileList.innerHTML = "";
+      topics.forEach((t, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = t.breadcrumb;
+        btn.addEventListener("click", () => {
+          renderTopic(idx);
+          mobileBackdrop.classList.add("hidden");
+        });
+        mobileList.appendChild(btn);
+      });
+
+      mobileTrigger.addEventListener("click", () =>
+        mobileBackdrop.classList.remove("hidden"),
+      );
+      mobileClose.addEventListener("click", () =>
+        mobileBackdrop.classList.add("hidden"),
+      );
+      mobileBackdrop.addEventListener("click", (e) => {
+        if (e.target === mobileBackdrop) mobileBackdrop.classList.add("hidden");
+      });
+
+      // Sync initial view with Topic 1.1 on load
+      renderTopic(0);
+    </script>
+  </body>
+</html>
